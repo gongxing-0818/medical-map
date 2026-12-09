@@ -78,6 +78,48 @@
   .meta a:hover{text-decoration:underline}
   .empty{color:#8a9aa0;font-size:12px}
 
+  /* ---- 创始人区块 ---- */
+  .about{
+    max-width:1120px;margin:38px auto 0;padding:0 24px;
+  }
+  .about-card{
+    background:#fff;border:1px solid var(--line);border-radius:14px;
+    display:flex;gap:28px;align-items:center;
+    padding:26px 30px;overflow:hidden;
+  }
+  .about-photo{
+    flex:0 0 148px;width:148px;height:186px;border-radius:10px;
+    object-fit:cover;object-position:center 20%;
+    box-shadow:0 6px 22px rgba(15,92,102,.16);
+  }
+  .about-body{flex:1;min-width:0}
+  .about-label{
+    font-size:11.5px;letter-spacing:2.5px;color:var(--accent-2);
+    font-weight:700;margin:0 0 6px;
+  }
+  .about-name{
+    font-size:21px;font-weight:700;margin:0 0 2px;letter-spacing:.5px;
+  }
+  .about-title{
+    font-size:13.5px;color:var(--sub);margin:0 0 12px;
+  }
+  .about-bio{
+    font-size:13.5px;line-height:1.75;color:#33474f;margin:0 0 14px;
+  }
+  .about-meta{
+    display:flex;gap:24px;flex-wrap:wrap;font-size:13px;color:var(--sub);
+    border-top:1px solid var(--line);padding-top:13px;
+  }
+  .about-meta a{color:var(--accent-2);text-decoration:none}
+  .about-meta a:hover{text-decoration:underline}
+  .about-meta b{color:var(--ink);font-weight:600}
+
+  @media(max-width:720px){
+    .about-card{flex-direction:column;text-align:center;padding:22px 20px;gap:18px}
+    .about-photo{flex:none;width:120px;height:150px}
+    .about-meta{justify-content:center;gap:14px}
+  }
+
   footer{
     border-top:1px solid var(--line);padding:30px 24px;text-align:center;
     font-size:12.5px;color:var(--sub);background:#fff;
@@ -120,11 +162,31 @@
   <input class="search" id="q" placeholder="搜索医院名称…">
 </div>
 
+<section class="about">
+  <div class="about-card">
+    <img class="about-photo" src="assets/founder.jpg" alt="龚星" loading="lazy">
+    <div class="about-body">
+      <p class="about-label">ABOUT THE FOUNDER</p>
+      <h2 class="about-name">龚星</h2>
+      <p class="about-title">网页创始人 · 临床医生 · 医疗 AI 从业者</p>
+      <p class="about-bio">
+        临床医学出身，曾任三甲医院全科医生，后转入医疗 AI 领域，从事医疗知识体系构建与医学评估工作。
+        长期关注跨境就医与国际医疗服务的信息不对称问题，希望用可核查的公开信息，
+        为病患与家属提供一个透明、可对比的决策参考。本站为个人独立研究项目，持续更新中。
+      </p>
+      <div class="about-meta">
+        <span>联系方式：<a href="mailto:asa676869@foxmail.com">asa676869@foxmail.com</a></span>
+        <span>项目状态：<b>持续更新中</b></span>
+      </div>
+    </div>
+  </div>
+</section>
+
 <main id="list"></main>
 
 <footer>
   境外就医地图 · 个人研究项目 · 数据来源：各医院官方网站公开信息<br>
-  最后更新：2026-11-13 · 联系方式请以医院官方渠道为准
+  最后更新：2026-12-09 · 联系方式请以医院官方渠道为准
 </footer>
 
 <script>
