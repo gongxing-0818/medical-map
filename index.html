@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>境外就医地图 · 一线城市国际医疗部横评</title>
+<style>
+  :root{
+    --ink:#16232b; --sub:#5d7078; --line:#dfe7ea; --bg:#f7f9fa;
+    --accent:#0f5c66; --accent-2:#0d7a86; --warn:#b26b00; --ok:#1f7a4d;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+    line-height:1.65; -webkit-font-smoothing:antialiased;
+  }
+  header{
+    background:linear-gradient(135deg,#0f5c66 0%,#134e56 100%);
+    color:#fff; padding:52px 24px 44px;
+  }
+  .wrap{max-width:1120px;margin:0 auto}
+  h1{font-size:30px;margin:0 0 10px;font-weight:700;letter-spacing:.3px}
+  .lede{font-size:15px;opacity:.9;max-width:680px;margin:0}
+  .stats{display:flex;gap:34px;margin-top:28px;flex-wrap:wrap}
+  .stat b{display:block;font-size:26px;font-weight:700;line-height:1.2}
+  .stat span{font-size:12.5px;opacity:.8}
+
+  .notice{
+    background:#fff8e6;border-left:4px solid var(--warn);
+    padding:14px 18px;margin:0 auto;max-width:1120px;font-size:13.5px;color:#6b4a00;
+    border-radius:0 6px 6px 0;margin-top:-20px;position:relative;box-shadow:0 2px 10px rgba(0,0,0,.05);
+  }
+
+  .toolbar{
+    max-width:1120px;margin:26px auto 0;padding:0 24px;
+    display:flex;gap:10px;flex-wrap:wrap;align-items:center;
+  }
+  .btn{
+    border:1px solid var(--line);background:#fff;color:var(--ink);
+    padding:7px 16px;border-radius:20px;font-size:13.5px;cursor:pointer;
+    transition:.15s;font-family:inherit;
+  }
+  .btn:hover{border-color:var(--accent-2);color:var(--accent-2)}
+  .btn.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+  .search{
+    margin-left:auto;border:1px solid var(--line);border-radius:20px;
+    padding:7px 16px;font-size:13.5px;width:240px;font-family:inherit;background:#fff;
+  }
+  .search:focus{outline:none;border-color:var(--accent-2)}
+
+  main{max-width:1180px;margin:0 auto;padding:22px 24px 80px}
+  .city-head{
+    font-size:13px;letter-spacing:2px;color:var(--sub);margin:34px 0 12px;
+    font-weight:600;display:flex;align-items:center;gap:10px;
+  }
+  .city-head:after{content:"";flex:1;height:1px;background:var(--line)}
+
+  .grid{
+    display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));
+    gap:10px;align-items:start;
+  }
+  .card{
+    background:#fff;border:1px solid var(--line);border-radius:10px;
+    padding:14px 16px;transition:.15s;
+  }
+  .card:hover{border-color:#b9ccd1;box-shadow:0 3px 14px rgba(15,92,102,.07)}
+  .card h3{margin:0 0 2px;font-size:15.5px;font-weight:650}
+  .row{display:flex;gap:7px;flex-wrap:wrap;margin-top:7px}
+  .tag{
+    font-size:12px;padding:2.5px 9px;border-radius:5px;background:#eef4f5;color:#3d5c62;
+  }
+  .tag.ok{background:#e8f5ee;color:var(--ok)}
+  .tag.warn{background:#fdf3e3;color:var(--warn)}
+  .tag.none{background:#f2f4f5;color:#8a9aa0}
+  .meta{font-size:12.5px;color:var(--sub);margin-top:7px;display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+  .meta a{color:var(--accent-2);text-decoration:none}
+  .meta a:hover{text-decoration:underline}
+  .empty{color:#8a9aa0;font-size:12px}
+
+  footer{
+    border-top:1px solid var(--line);padding:30px 24px;text-align:center;
+    font-size:12.5px;color:var(--sub);background:#fff;
+  }
+  .hide{display:none !important}
+  @media(max-width:640px){
+    h1{font-size:23px}
+    .stats{gap:22px}
+    .search{margin-left:0;width:100%}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <h1>境外就医地图</h1>
+    <p class="lede">北上广深一线城市顶级医院国际医疗部横向梳理。汇总公开可查的科室入口、联系渠道与服务能力，
+    为跨境就医、海外转诊与国际患者服务建立可对比的信息基准。</p>
+    <div class="stats">
+      <div class="stat"><b>23</b><span>收录医院</span></div>
+      <div class="stat"><b>4</b><span>覆盖城市</span></div>
+      <div class="stat"><b>13</b><span>已获取联系电话</span></div>
+      <div class="stat"><b>10</b><span>定位到国际部专页</span></div>
+    </div>
+  </div>
+</header>
+
+<div class="notice">
+  <strong>数据说明：</strong>当前版本为公开信息采集的 MVP，部分字段（费用区间、是否接收外籍、商保直付）需电话核实后补充，
+  标注「待核实」的项尚未经过人工确认。信息仅供初步筛选，不构成医疗建议。
+</div>
+
+<div class="toolbar">
+  <button class="btn on" data-city="全部">全部</button>
+  <button class="btn" data-city="北京">北京 (9)</button>
+  <button class="btn" data-city="上海">上海 (7)</button>
+  <button class="btn" data-city="广州">广州 (5)</button>
+  <button class="btn" data-city="深圳">深圳 (2)</button>
+  <input class="search" id="q" placeholder="搜索医院名称…">
+</div>
+
+<main id="list"></main>
+
+<footer>
+  境外就医地图 · 个人研究项目 · 数据来源：各医院官方网站公开信息<br>
+  最后更新：2026-11-13 · 联系方式请以医院官方渠道为准
+</footer>
+
+<script>
+const DATA = [{"city": "北京", "name": "中日友好医院国际部", "home": "https://www.zryhyy.com.cn/", "intl": "", "phones": [], "address": "朝阳区樱花园东街2号（100029）", "hit_intl": true, "hit_insurance": false, "hit_lang": false}, {"city": "北京", "name": "北京协和医院国际医疗部", "home": "https://www.pumch.cn/", "intl": "https://www.pumch.cn/en/new_index.html", "phones": ["010-69151188", "010-69158100", "010-69153456"], "address": "", "hit_intl": true, "hit_insurance": false, "hit_lang": false}, {"city": "北京", "name": "北京友谊医院国际部", "home": "https://www.bdth.cn/", "intl": "", "phones": ["010-62476666"], "address": "", "hit_intl": false, "hit_insurance": false, "hit_lang": false}, {"city": "北京", "name": "北京和睦家医院", "home": "https://beijing.ufh.com.cn/", "intl": "", "phones": [], "address": "", "hit_intl": false, "hit_insurance": false, "hit_lang": false}, {"city": "北京", "name": "北京大学人民医院", "home": "https://www.pkuph.cn/", "intl": "https://www.pkuph.cn/tesefuwu.html", "phones": ["010-88325305", "010-88325369", "010-88324190"], "address": "", "hit_intl": true, "hit_insurance": true, "hit_lang": false}, {"city": "北京", "name": "北京大学第一医院国际部", "home": "https://www.pkufh.com/", "intl": "", "phones": ["010-83572211"], "address": "北京市西城区西什库大街8号", "hit_intl": false, "hit_insurance": false, "hit_lang": false}, {"city": "北京", "name": "北京大学第三医院", "home": "https://www.puh3.net.cn/", "intl": "https://www.puh3.net.cn/tsyl/gjyl.htm", "phones": ["010-82266699"], "address": "", "hit_intl": true, "hit_insurance": false, "hit_lang": false}, {"city": "北京", "name": "北京天坛医院国际部", "home": "https://www.bjtth.org/", "intl": "https://www.bjtth.org/Html/Departments/Main/Index_1040370.html", "phones": ["010-59976611"], "address": "北京市丰台区南四环西路119号", "hit_intl": true, "hit_insurance": false, "hit_lang": true}, {"city": "北京", "name": "北京安贞医院国际部", "home": "https://www.anzhen.org/", "intl": "", "phones": ["010-64412431", "010-64456637", "010-84005400", "010-81991101"], "address": "", "hit_intl": false, "hit_insurance": false, "hit_lang": false}, {"city": "上海", "name": "上海东方医院", "home": "https://www.easthospital.cn/", "intl": "", "phones": [], "address": "", "hit_intl": false, "hit_insurance": false, "hit_lang": false}, {"city": "上海", "name": "上海交通大学医学院附属瑞金医院国际部", "home": "https://www.rjh.com.cn/", "intl": "https://www.rjh.com.cn/2018RJPortal/txylbjzx/sy/index.shtml", "phones": ["021-64370045", "021-34186000"], "address": "", "hit_intl": true, "hit_insurance": false, "hit_lang": false}, {"city": "上海", "name": "上海仁济医院", "home": "https://www.renji.com/", "intl": "", "phones": ["021-58752345"], "address": "", "hit_intl": false, "hit_insurance": false, "hit_lang": false}, {"city": "上海", "name": "上海市第一人民医院国际部", "home": "https://www.firsthospital.cn/", "intl": "https://www.firsthospital.cn/en/new_index.html", "phones": [], "address": "", "hit_intl": false, "hit_insurance": false, "hit_lang": false}, {"city": "上海", "name": "上海市第六人民医院", "home": "https://www.6thhosp.com/", "intl": "", "phones": ["021-64369181"], "address": "", "hit_intl": false, "hit_insurance": false, "hit_lang": false}, {"city": "上海", "name": "复旦大学附属中山医院国际部", "home": "https://www.zs-hospital.sh.cn/", "intl": "https://www.zs-hospital.sh.cn/english/", "phones": [], "address": "", "hit_intl": true, "hit_insurance": false, "hit_lang": false}, {"city": "上海", "name": "复旦大学附属华山医院国际部", "home": "https://www.huashan.org.cn/", "intl": "https://www.huashan.org.cn/info/4871/217031.htm", "phones": [], "address": "多个国家和地区的患者提供了超过100多万人次的门急诊服务", "hit_intl": true, "hit_insurance": true, "hit_lang": false}, {"city": "广州", "name": "中山大学附属第一医院国际医疗部", "home": "https://www.fahsysu.org.cn/", "intl": "", "phones": [], "address": "", "hit_intl": false, "hit_insurance": false, "hit_lang": false}, {"city": "广州", "name": "中山大学附属第三医院", "home": "https://www.zssy.com.cn/", "intl": "", "phones": ["020-85253333", "020-85253336", "020-82179000", "020-82179557"], "address": "", "hit_intl": true, "hit_insurance": false, "hit_lang": false}, {"city": "广州", "name": "南方医科大学南方医院", "home": "https://www.nfyy.com/", "intl": "", "phones": ["020-61641888"], "address": "广东省广州市广州大道北1838号", "hit_intl": false, "hit_insurance": false, "hit_lang": false}, {"city": "广州", "name": "广东省人民医院国际部", "home": "https://www.gdghospital.org.cn/", "intl": "https://www.gdghospital.org.cn/Specialistthree/index_subjectid_79.html", "phones": [], "address": "", "hit_intl": false, "hit_insurance": false, "hit_lang": false}, {"city": "广州", "name": "广州医科大学附属第一医院", "home": "https://www.gyfyy.com/", "intl": "", "phones": [], "address": "广州市荔湾区桥中中路28号", "hit_intl": false, "hit_insurance": false, "hit_lang": false}, {"city": "深圳", "name": "北京大学深圳医院", "home": "https://www.pkuszh.com.cn/", "intl": "", "phones": [], "address": "广东省深圳市莲花路1120号", "hit_intl": false, "hit_insurance": false, "hit_lang": false}, {"city": "深圳", "name": "深圳市人民医院", "home": "https://www.szhospital.com/", "intl": "https://www.szhospital.com/?fid=A00201&part=localfrm&pk=21919&tk=c77c38eb853288369eee0a9542e92745", "phones": ["0755-25533018", "0755-25533497", "0755-22944120", "0755-22948470"], "address": "", "hit_intl": true, "hit_insurance": true, "hit_lang": true}];
+let curCity = "全部";
+let kw = "";
+
+function render(){
+  const list = document.getElementById("list");
+  const filtered = DATA.filter(d =>
+    (curCity === "全部" || d.city === curCity) &&
+    (kw === "" || d.name.toLowerCase().includes(kw.toLowerCase()))
+  );
+
+  if(filtered.length === 0){
+    list.innerHTML = '<p class="empty">没有匹配的医院</p>';
+    return;
+  }
+
+  const byCity = {};
+  filtered.forEach(d => { (byCity[d.city] = byCity[d.city] || []).push(d); });
+
+  let html = "";
+  Object.keys(byCity).forEach(city => {
+    html += '<div class="city-head">' + city + '</div>';
+    html += '<div class="grid">';
+  Object.keys(byCity).forEach(()=>{});
+  byCity[city].forEach(d => {
+    const phones = d.phones.length
+      ? d.phones.map(p => '<span class="tag ok">☎ ' + p + '</span>').join("")
+      : '<span class="empty">电话需自行查询官网</span>';
+
+    const tags = [];
+    if(d.hit_intl)  tags.push('<span class="tag ok">国际医疗部</span>');
+    if(d.hit_insurance) tags.push('<span class="tag ok">提及商业保险</span>');
+    if(d.hit_lang) tags.push('<span class="tag ok">提及语言服务</span>');
+    const tagHtml = tags.length ? '<div class="row">' + tags.join("") + '</div>' : "";
+
+    html += '<div class="card">'
+      + '<h3>' + d.name + '</h3>'
+      + '<div class="row">' + phones + '</div>'
+      + tagHtml
+      + '<div class="meta">'
+      + (d.address ? '<span>📍 ' + d.address + '</span>' : '<span class="empty">地址待补充</span>')
+      + (d.intl ? '<a href="' + d.intl + '" target="_blank" rel="noopener">国际部专页 →</a>' : '')
+      + '<a href="' + d.home + '" target="_blank" rel="noopener">官方网站 →</a>'
+      + '</div></div>';
+    });
+    html += '</div>';
+  });
+  list.innerHTML = html;
+}
+
+document.querySelectorAll(".btn[data-city]").forEach(b => {
+  b.onclick = () => {
+    document.querySelectorAll(".btn[data-city]").forEach(x => x.classList.remove("on"));
+    b.classList.add("on");
+    curCity = b.dataset.city;
+    render();
+  };
+});
+document.getElementById("q").oninput = e => { kw = e.target.value; render(); };
+render();
+</script>
+</body>
+</html>
